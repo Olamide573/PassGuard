@@ -1,28 +1,20 @@
-PassGuard – Password Strength Checker
+# PassGuard 
 
-About the Project
+A simple Python Password Strength Checker.
 
-PassGuard is a Python-based password strength checker designed to evaluate password strength using different security criteria.
+## Features
+- Checks password length.
+- Checks lowercase and uppercase letters.
+- Checks numbers and special characters.
+- Detects weak password patterns.
+- Calculates password strength score.
 
-The project checks whether a password meets basic password security requirements.
+## Technologies
+- Python
+- Pytest
 
-Features
+## How to Run
+py passguard.py
 
-PassGuard evaluates passwords based on five criteria:
-
-* Length: Checks whether the password contains at least 12 characters.
-* Lowercase: Checks for lowercase letters.
-* Uppercase: Checks for uppercase letters.
-* Digits: Checks for numerical characters.
-* Symbols: Checks for special characters.
-
-Technologies Used
-
-* Python
-* Getpass module
-
-How It Works
-
-PassGuard evaluates a password using separate Python functions.
-
-Each function checks a particular password requirement and returns:
+## How to Test
+py -m pytest

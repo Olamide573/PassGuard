@@ -1,4 +1,8 @@
 import getpass
+import math
+import string
+import re
+
 
 def check_length(password):
     if len(password) >= 12:
@@ -42,6 +46,33 @@ print("Uppercase:", check_uppercase(password))
 print("Digits:", check_digits(password))
 print("Symbols:", check_symbols(password))
 
+def calculate_entropy(password):
+    pool_size = 0
+    
+    if any(c.islower() for c in password):
+        pool_size += 26
+    if any(c.isupper() for c in password):
+        pool_size += 26
+    if any(c.isdigit() for c in password):
+        pool_size += 10
+    if any(c in string.punctuation for c in password):
+        pool_size += len(string.punctuation)
+        
+    return len(password) * math.log2(pool_size) if pool_size else 0
+
+def check_weak_patterns(password):
+    patterns = ["qwerty", "1234", "asdf", "zxcv"]
+    
+    if any (p in password.lower() for p in patterns):
+        return 1
+    
+    if re.search(r"(.)\1{2,}", password):
+        return 1
+    if re.search(r"(19|20)\d{2}", password):
+        return 1
+    
+    return 0
+
 
 def calculate_score(password):
     score = (
@@ -52,6 +83,7 @@ def calculate_score(password):
         check_symbols(password)
     )
     
-    return score
-
-print("Total score:", calculate_score(password))
+    if check_weak_patterns(password):
+        score -= 1
+        
+    return max(score, 0)
