@@ -2,6 +2,8 @@ import getpass
 import math
 import string
 import re
+import hashlib
+import requests
 
 
 def check_length(password):
@@ -87,3 +89,7 @@ def calculate_score(password):
         score -= 1
         
     return max(score, 0)
+
+password = getpass.getpass("Enter your password: ")
+score = calculate_score(password)
+print("Password Strength Score:", score,"/ 5")
